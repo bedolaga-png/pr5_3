@@ -60,8 +60,18 @@ public class FilterContactTypeViewModel extends BaseBottomSheetViewModel {
         return uiStateLiveDate;
     }
 
-    private void updateFilterContactTypes() {
+        private void updateFilterContactTypes() {
+        String[] contactTypes = ContactType.getContactTypes();
+        List<FilterContactTypeUi> filterContactTypes = new ArrayList<>();
+        filterContactTypes.add(createAllSelectedItem(contactTypes));
+
+        for (String contactType : contactTypes) {
+            filterContactTypes.add(createFilterContactType(contactType));
+        }
+
+        filterContactTypesLiveDate.setValue(filterContactTypes);
     }
+
 
 
     @NonNull
